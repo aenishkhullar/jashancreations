@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,100..1000;1,100..1000&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-canvas-cream: #F3F0EE;
+  --color-lifted-cream: #FCFBFA;
+  --color-ink-black: #141413;
+  --color-signal-orange: #CF4500;
+  --color-light-orange: #F37338;
+  --color-clay-brown: #9A3A0A;
+  --color-soft-bone: #F4F4F4;
+  --color-slate-gray: #696969;
+  --color-granite: #555555;
+  --color-graphite: #565656;
+  --color-dust-taupe: #D1CDC7;
+  --color-link-blue: #3860BE;
+
+  --font-sans: "Sofia Sans", Arial, sans-serif;
+  
+  --shadow-level1: 0px 4px 24px 0px rgba(0, 0, 0, 0.04);
+  --shadow-level2: 0px 24px 48px 0px rgba(0, 0, 0, 0.08);
+  --shadow-level3: 0px 70px 110px 0px rgba(0, 0, 0, 0.25);
+  
+  --radius-20px: 20px;
+  --radius-24px: 24px;
+  --radius-40px: 40px;
+}
+
+@layer base {
+  html, body {
+    background-color: #F3F0EE;
+    color: #141413;
+    font-family: "Sofia Sans", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Custom font weight utility for Mastercard's 450 weight */
+.font-body-custom {
+  font-weight: 450;
+}
+
+/* Custom ghost watermark style */
+.ghost-watermark {
+  color: #E8E2DA;
+  user-select: none;
+  pointer-events: none;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+/* Custom thin orbital arc styles */
+.orbital-arc {
+  border-color: #F37338;
+  border-style: solid;
+  border-width: 1px;
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0.8;
+}
+
+/* Section stacking styles for desktop */
+@media (min-width: 768px) {
+  .stack-section {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+  }
+  #home {
+    z-index: 10;
+  }
+  #about {
+    z-index: 20;
+  }
+  #architect {
+    z-index: 30;
+  }
+  #services {
+    position: relative;
+    z-index: 40;
+  }
+  #projects {
+    position: relative;
+    z-index: 41;
+  }
+  #footer {
+    position: relative;
+    z-index: 42;
+  }
+}
